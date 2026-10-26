@@ -116,7 +116,6 @@ class _StartpageState extends State<Startpage> with TickerProviderStateMixin{
                 colors: [
                   for (final color in primaryColors) Color.lerp(Color(0xff252525), color, t)!,
                 ],
-                // stops: colorRatio
               )
             ),
             child: GestureDetector(
