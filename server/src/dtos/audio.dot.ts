@@ -3,7 +3,7 @@ export interface bio{
     name: string,
     artist: string | null,
     fileFormat: string | null,
-    thumbnail_link: string | null
+    thumbnail_link?: string | null
 }
 
 export interface songIdParam{

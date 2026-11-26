@@ -57,7 +57,7 @@ songsRouter.get("/stream/:id",
                 });
             }
 
-            const song_name = `${song_bio[0]?.id}-${song_bio[0]?.name}${song_bio[0]?.fileFormat}`;
+            const song_name = `audio/${song_bio[0]?.id}-${song_bio[0]?.name}${song_bio[0]?.fileFormat}`;
 
             const e3_getInfo = new HeadObjectCommand({
                 Bucket: process.env.AWS_S3_BUCKET as string,
@@ -83,6 +83,8 @@ songsRouter.get("/stream/:id",
                 Range: `bytes=${start}-${end}`
             });
             const fetchFile = await s3.send(e3_getSong);
+
+            console.log(`bytes ${start}-${end}/${audioSize}`);
 
             const headers = {
                 "Content-Range": `bytes ${start}-${end}/${audioSize}`,
